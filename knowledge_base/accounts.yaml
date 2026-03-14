@@ -1,0 +1,31 @@
+﻿accounts:
+  bank_account:
+    label: Bank Account
+    type: asset
+    normal_balance: debit
+    description: Main operating bank account
+  tuition_revenue:
+    label: Tuition Revenue
+    type: revenue
+    normal_balance: credit
+    description: Recognized tuition income
+  student_receivable:
+    label: Student Receivable
+    type: asset
+    normal_balance: debit
+    description: Outstanding balances due from students
+  deferred_revenue:
+    label: Deferred Revenue
+    type: liability
+    normal_balance: credit
+    description: Tuition collected before recognition point
+  scholarship_expense:
+    label: Scholarship Expense
+    type: expense
+    normal_balance: debit
+    description: Institutional scholarship support
+  cash_clearing:
+    label: Cash Clearing
+    type: asset
+    normal_balance: debit
+    description: Temporary payment holding account

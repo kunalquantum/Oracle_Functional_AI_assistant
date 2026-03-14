@@ -1,0 +1,22 @@
+﻿ledger:
+  default_name: University Primary Ledger
+  currency: GBP
+  chart_of_accounts: EDU_COA
+  legal_entity: Global University UK
+  business_unit: Student Finance BU
+source_systems:
+  student_portal:
+    label: Student Portal
+    transaction_object: Student Payment
+    primary_key: PAYMENT_ID
+  bursar_system:
+    label: Bursar System
+    transaction_object: Student Charge
+    primary_key: CHARGE_ID
+event_classes:
+  student_payments:
+    label: Student Payments
+    description: Payment events originating from student-facing systems
+  student_billing:
+    label: Student Billing
+    description: Charge and adjustment events for student accounts

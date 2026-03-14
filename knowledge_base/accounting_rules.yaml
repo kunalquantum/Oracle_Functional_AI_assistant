@@ -1,0 +1,61 @@
+﻿rules:
+  - id: tuition_payment_immediate_revenue
+    transaction_type: tuition_payment
+    event_type: payment_received
+    recognition_timing: immediate
+    debit_account: bank_account
+    credit_account: tuition_revenue
+    event_class: student_payments
+    rationale:
+      - Payment received increases bank asset.
+      - Tuition is recognized immediately as revenue.
+    assumptions:
+      - No deferred revenue policy applies to this payment.
+  - id: tuition_payment_deferred_revenue
+    transaction_type: tuition_payment
+    event_type: payment_received
+    recognition_timing: deferred
+    debit_account: bank_account
+    credit_account: deferred_revenue
+    event_class: student_payments
+    rationale:
+      - Payment received increases bank asset.
+      - Revenue is deferred until the recognition point.
+    assumptions:
+      - Deferred revenue policy applies to this transaction.
+  - id: tuition_refund_standard
+    transaction_type: tuition_refund
+    event_type: refund_processed
+    recognition_timing: immediate
+    debit_account: tuition_revenue
+    credit_account: bank_account
+    event_class: student_payments
+    rationale:
+      - Refund reduces recognized revenue.
+      - Cash leaves the bank account.
+    assumptions:
+      - Refund is against previously recognized tuition revenue.
+  - id: student_charge_standard
+    transaction_type: student_charge
+    event_type: charge_created
+    recognition_timing: immediate
+    debit_account: student_receivable
+    credit_account: tuition_revenue
+    event_class: student_billing
+    rationale:
+      - Student charge creates a receivable.
+      - Charge recognizes tuition revenue.
+    assumptions:
+      - Charge is billable immediately.
+  - id: scholarship_award_standard
+    transaction_type: scholarship_award
+    event_type: scholarship_posted
+    recognition_timing: immediate
+    debit_account: scholarship_expense
+    credit_account: student_receivable
+    event_class: student_billing
+    rationale:
+      - Scholarship is treated as an expense.
+      - Student receivable is reduced.
+    assumptions:
+      - Scholarship is institution-funded.

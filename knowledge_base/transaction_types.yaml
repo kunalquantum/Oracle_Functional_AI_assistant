@@ -1,0 +1,33 @@
+﻿transaction_types:
+  tuition_payment:
+    label: Tuition Payment
+    default_source_system: student_portal
+    default_event_class: student_payments
+    default_event_type: payment_received
+    accounting_intent:
+      - increase_cash
+      - recognize_revenue
+  tuition_refund:
+    label: Tuition Refund
+    default_source_system: student_portal
+    default_event_class: student_payments
+    default_event_type: refund_processed
+    accounting_intent:
+      - decrease_cash
+      - reverse_revenue
+  student_charge:
+    label: Student Charge
+    default_source_system: bursar_system
+    default_event_class: student_billing
+    default_event_type: charge_created
+    accounting_intent:
+      - create_receivable
+      - recognize_revenue
+  scholarship_award:
+    label: Scholarship Award
+    default_source_system: bursar_system
+    default_event_class: student_billing
+    default_event_type: scholarship_posted
+    accounting_intent:
+      - create_expense
+      - reduce_receivable
